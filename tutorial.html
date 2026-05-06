@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como usar o TheNews — Guia passo a passo</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --success: #059669;
+    --success-soft: #d1fae5;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --border: #e5e5e0;
+    --code-bg: #1e1e2e;
+    --code-text: #e4e4e7;
+    --shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f10;
+      --card: #1a1a1c;
+      --text: #f5f5f4;
+      --muted: #a1a1a6;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --success: #34d399;
+      --success-soft: #064e3b;
+      --warn: #fbbf24;
+      --warn-soft: #78350f;
+      --danger: #f87171;
+      --danger-soft: #7f1d1d;
+      --border: #2a2a2c;
+      --shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 12px rgba(0,0,0,.2);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: white;
+    padding: 80px 24px 100px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    margin: 0 0 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .container {
+    max-width: 820px;
+    margin: -60px auto 80px;
+    padding: 0 24px;
+    position: relative;
+  }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 48px;
+  }
+  .toc h2 {
+    margin: 0 0 16px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+    margin: 8px 0;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .toc a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .toc a::before {
+    content: counter(toc);
+    background: var(--accent-soft);
+    color: var(--accent);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+    scroll-margin-top: 24px;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-number {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37,99,235,.3);
+  }
+  .step h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .step h3 {
+    font-size: 1.1rem;
+    margin: 28px 0 12px;
+    color: var(--text);
+  }
+  .step p { margin: 12px 0; }
+  .step ul, .step ol {
+    padding-left: 24px;
+  }
+  .step li {
+    margin: 8px 0;
+  }
+  .step strong { color: var(--text); }
+  code {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px 24px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 16px 0;
+    border: 1px solid rgba(255,255,255,.05);
+  }
+  pre code {
+    background: transparent;
+    color: var(--code-text);
+    padding: 0;
+    font-weight: 400;
+  }
+  .callout {
+    border-left: 4px solid;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+  .callout-content { flex: 1; }
+  .callout-content p:first-child { margin-top: 0; }
+  .callout-content p:last-child { margin-bottom: 0; }
+  .callout.tip {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .callout.success {
+    background: var(--success-soft);
+    border-color: var(--success);
+  }
+  .callout.warn {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+  }
+  .callout.danger {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+  }
+  .click-action {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.92em;
+    display: inline-block;
+  }
+  kbd {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-size: 0.85em;
+    box-shadow: 0 1px 0 rgba(0,0,0,.05);
+  }
+  .os-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 10px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+  }
+  .os-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .os-tab.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .footer a { color: var(--accent); }
+  .glossary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  .glossary dt {
+    font-weight: 700;
+    margin-top: 16px;
+    color: var(--accent);
+  }
+  .glossary dt:first-child { margin-top: 0; }
+  .glossary dd {
+    margin: 4px 0 0;
+    padding: 0;
+    color: var(--muted);
+  }
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    z-index: 100;
+    width: 0;
+    transition: width 0.1s;
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 60px 20px 80px; }
+    .hero h1 { font-size: 2rem; }
+    .step { padding: 28px 20px; }
+    .step-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .container { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<header class="hero">
+  <div class="badge">Guia para iniciantes — leve do zero ao primeiro digest</div>
+  <h1>Como usar o TheNews</h1>
+  <p>Um passo a passo com cliques, telas e comandos prontos para copiar. Você não precisa saber nada de programação para terminar este tutorial.</p>
+</header>
+
+<main class="container">
+
+  <nav class="toc">
+    <h2>Sumário</h2>
+    <ol>
+      <li><a href="#passo-1">O que é o TheNews</a></li>
+      <li><a href="#passo-2">Instalar o Python no seu computador</a></li>
+      <li><a href="#passo-3">Baixar o projeto TheNews</a></li>
+      <li><a href="#passo-4">Criar uma conta na AWS</a></li>
+      <li><a href="#passo-5">Liberar o modelo Claude na Bedrock</a></li>
+      <li><a href="#passo-6">Pegar suas chaves de acesso</a></li>
+      <li><a href="#passo-7">Configurar as chaves no computador</a></li>
+      <li><a href="#passo-8">Instalar as dependências do projeto</a></li>
+      <li><a href="#passo-9">Escolher os temas das suas notícias</a></li>
+      <li><a href="#passo-10">Rodar pela primeira vez</a></li>
+      <li><a href="#passo-11">Agendar para rodar todo dia às 7h</a></li>
+      <li><a href="#problemas">Deu problema? Soluções comuns</a></li>
+      <li><a href="#glossario">Glossário (palavras estranhas)</a></li>
+    </ol>
+  </nav>
+
+  <!-- PASSO 1 -->
+  <section class="step" id="passo-1">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <h2>O que é o TheNews</h2>
+    </div>
+    <p>O <strong>TheNews</strong> é um pequeno programa que mora no seu computador e, todos os dias às 7 da manhã, faz o seguinte por você:</p>
+    <ul>
+      <li>Vai até o Google News e procura notícias dos <strong>temas que você escolheu</strong> (por exemplo: "Inteligência Artificial", "Mercado Financeiro", "Espaço").</li>
+      <li>Pede a uma inteligência artificial (a <strong>Claude</strong>, da Anthropic, rodando dentro da AWS) para <strong>resumir cada notícia em 3 tópicos curtos</strong>.</li>
+      <li>Junta tudo num <strong>arquivo HTML bonito</strong> que você abre no seu navegador (Chrome, Safari, Firefox).</li>
+      <li>Não repete uma notícia que já apareceu nos últimos 30 dias.</li>
+    </ul>
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-content">
+        <p><strong>Quanto custa?</strong> O programa é grátis. Você só paga centavos pela inteligência artificial — geralmente <strong>menos de R$ 5 por mês</strong> se você acompanhar uns 5 temas. A AWS ainda dá um crédito grátis para contas novas.</p>
+      </div>
+    </div>
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-content">
+        <p>Este tutorial assume que você está em um <strong>Mac</strong> ou <strong>Linux</strong>. Se você usa Windows, instale antes o <a href="https://learn.microsoft.com/pt-br/windows/wsl/install" target="_blank">WSL (Subsistema Linux)</a> e siga este tutorial dentro dele — vai funcionar igualzinho.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 2 -->
+  <section class="step" id="passo-2">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <h2>Instalar o Python no seu computador</h2>
+    </div>
+    <p>Python é a "linguagem" em que o TheNews foi escrito. Sem ele, o programa não roda. A boa notícia: instalar leva 3 minutos.</p>
+
+    <h3>No Mac</h3>
+    <ol>
+      <li>Abra o <strong>Terminal</strong>. Para encontrá-lo: aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <code>Terminal</code> e tecle <kbd>Enter</kbd>.</li>
+      <li>Cole o comando abaixo e tecle <kbd>Enter</kbd>. Ele vai instalar o <strong>Homebrew</strong> (uma "loja de programas" para o terminal):
+        <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+      </li>
+      <li>Quando terminar, instale o Python:
+        <pre><code>brew install python@3.11</code></pre>
+      </li>
+    </ol>
+
+    <h3>No Linux (Ubuntu/Debian)</h3>
+    <ol>
+      <li>Abra o Terminal (geralmente <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>).</li>
+      <li>Cole:
+        <pre><code>sudo apt update && sudo apt install -y python3.11 python3.11-venv git</code></pre>
+      </li>
+    </ol>
+
+    <h3>Confirme que deu certo</h3>
+    <p>No Terminal, digite:</p>
+    <pre><code>python3 --version</code></pre>
+    <p>Deve aparecer algo como <code>Python 3.11.x</code>. Se aparecer, perfeito — pode ir para o próximo passo.</p>
+
+    <div class="callout success">
+      <span class="callout-icon">✅</span>
+      <div class="callout-content">
+        <p>Você acabou de instalar o Python. Esse passo só precisa ser feito <strong>uma vez na vida</strong> deste computador.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 3 -->
+  <section class="step" id="passo-3">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <h2>Baixar o projeto TheNews</h2>
+    </div>
+    <p>Agora vamos colocar o programa na sua máquina.</p>
+    <ol>
+      <li>Continue no Terminal aberto.</li>
+      <li>Vá até a sua pasta pessoal:
+        <pre><code>cd ~</code></pre>
+        <p style="color: var(--muted); font-size: 0.9em;">(O sinal <code>~</code> é um atalho para a sua pasta de usuário.)</p>
+      </li>
+      <li>Baixe o projeto:
+        <pre><code>git clone https://github.com/JoaoMoog/TheNews.git</code></pre>
+      </li>
+      <li>Entre na pasta:
+        <pre><code>cd TheNews</code></pre>
+      </li>
+    </ol>
+    <div class="callout tip">
+      <span class="callout-icon">📁</span>
+      <div class="callout-content">
+        <p>Pronto! O programa agora vive em <code>/Users/seu-nome/TheNews</code> (Mac) ou <code>/home/seu-nome/TheNews</code> (Linux). Você pode abrir essa pasta no Finder/Arquivos para ver os arquivos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 4 -->
+  <section class="step" id="passo-4">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <h2>Criar uma conta na AWS</h2>
+    </div>
+    <p>A <strong>AWS</strong> (Amazon Web Services) é onde a inteligência artificial vai rodar. Você precisa de uma conta — é grátis para criar e dá crédito inicial.</p>
+    <ol>
+      <li>Abra no navegador: <a href="https://aws.amazon.com/pt/" target="_blank">https://aws.amazon.com/pt/</a></li>
+      <li>Clique no botão laranja <span class="click-action">Criar uma conta da AWS</span> no canto superior direito.</li>
+      <li>Preencha:
+        <ul>
+          <li><strong>E-mail raiz</strong>: seu e-mail principal.</li>
+          <li><strong>Nome da conta da AWS</strong>: qualquer nome (ex: <code>meu-thenews</code>).</li>
+        </ul>
+      </li>
+      <li>Confirme o código que vai chegar no seu e-mail.</li>
+      <li>Crie uma <strong>senha forte</strong>. Anote num lugar seguro (gerenciador de senhas, papel guardado).</li>
+      <li>Preencha seus dados pessoais (CPF, endereço).</li>
+      <li>Cadastre um <strong>cartão de crédito</strong>. A AWS usa para verificar identidade — você não vai pagar nada agora.</li>
+      <li>Faça a verificação por SMS no seu celular.</li>
+      <li>Escolha o plano <span class="click-action">Plano Basic</span> (grátis).</li>
+    </ol>
+    <div class="callout warn">
+      <span class="callout-icon">💳</span>
+      <div class="callout-content">
+        <p><strong>Sobre o cartão:</strong> a AWS pode cobrar R$ 1,00 só para verificar e devolver. Os custos reais aparecem só depois que você usar — e o TheNews gasta pouquíssimo (alguns centavos por dia).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 5 -->
+  <section class="step" id="passo-5">
+    <div class="step-header">
+      <div class="step-number">5</div>
+      <h2>Liberar o modelo Claude na Bedrock</h2>
+    </div>
+    <p>A AWS tem um serviço chamado <strong>Bedrock</strong>, que é onde a Claude (a inteligência artificial) mora. Por segurança, ele vem desligado por padrão. Vamos ligar.</p>
+    <ol>
+      <li>Já logado na AWS, na barra de busca no topo da página, digite <code>Bedrock</code> e clique no resultado <span class="click-action">Amazon Bedrock</span>.</li>
+      <li>No canto superior direito, mude a <strong>região</strong> para <code>US East (N. Virginia) us-east-1</code>. Esse é o melhor lugar para acessar a Claude com preço bom.</li>
+      <li>No menu da esquerda, role até embaixo e clique em <span class="click-action">Model access</span> (Acesso a modelos).</li>
+      <li>Clique no botão <span class="click-action">Modify model access</span> (Modificar acesso) no canto superior direito.</li>
+      <li>Procure na lista por <strong>Claude Haiku 4.5</strong> e marque a caixinha do lado.</li>
+      <li>Clique <span class="click-action">Next</span>, preencha as informações de uso pedidas (selecione "Internal use" / Uso interno), e clique <span class="click-action">Submit</span>.</li>
+      <li>A aprovação é <strong>quase instantânea</strong> (poucos minutos). Quando o status virar <strong>Access granted</strong>, está liberado.</li>
+    </ol>
+    <div class="callout success">
+      <span class="callout-icon">🎉</span>
+      <div class="callout-content">
+        <p>A inteligência artificial agora está disponível para você usar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 6 -->
+  <section class="step" id="passo-6">
+    <div class="step-header">
+      <div class="step-number">6</div>
+      <h2>Pegar suas chaves de acesso</h2>
+    </div>
+    <p>Para o programa no seu computador conversar com a AWS, ele precisa de uma <strong>chave de acesso</strong> (como uma senha especial só para programas).</p>
+    <ol>
+      <li>Na AWS, na barra de busca, digite <code>IAM</code> e clique em <span class="click-action">IAM</span>.</li>
+      <li>No menu da esquerda, clique em <span class="click-action">Users</span> (Usuários) → <span class="click-action">Create user</span> (Criar usuário).</li>
+      <li>Dê um nome simples, ex: <code>thenews-bot</code>. Clique <span class="click-action">Next</span>.</li>
+      <li>Em <strong>Permissions</strong>, escolha <span class="click-action">Attach policies directly</span>, procure por <code>AmazonBedrockFullAccess</code> e marque. Clique <span class="click-action">Next</span> e depois <span class="click-action">Create user</span>.</li>
+      <li>Clique no usuário recém-criado → aba <span class="click-action">Security credentials</span> → role até <strong>Access keys</strong> → clique <span class="click-action">Create access key</span>.</li>
+      <li>Escolha <span class="click-action">Command Line Interface (CLI)</span>, marque o aviso e siga.</li>
+      <li>Pule a descrição e clique <span class="click-action">Create access key</span>.</li>
+      <li>Aparecerão dois códigos:
+        <ul>
+          <li><strong>Access key ID</strong> (começa com <code>AKIA...</code>)</li>
+          <li><strong>Secret access key</strong> (uma sequência longa de letras e números)</li>
+        </ul>
+        Clique em <span class="click-action">Download .csv file</span> e guarde esse arquivo num lugar seguro do seu computador.</li>
+    </ol>
+    <div class="callout danger">
+      <span class="callout-icon">🔒</span>
+      <div class="callout-content">
+        <p><strong>Tratamento dessas chaves:</strong> nunca compartilhe, nunca poste no WhatsApp, nunca envie por e-mail. Quem tem essa chave pode usar a sua AWS e gerar gastos no seu cartão. Se desconfiar que vazou, volte aqui e clique em <span class="click-action">Deactivate</span> imediatamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 7 -->
+  <section class="step" id="passo-7">
+    <div class="step-header">
+      <div class="step-number">7</div>
+      <h2>Configurar as chaves no computador</h2>
+    </div>
+    <p>Agora vamos ensinar o seu computador a usar essas chaves.</p>
+    <ol>
+      <li>Volte ao Terminal (deve estar dentro da pasta <code>TheNews</code>).</li>
+      <li>Crie o arquivo de configuração copiando o exemplo:
+        <pre><code>cp .env.example .env</code></pre>
+      </li>
+      <li>Abra esse arquivo num editor simples:
+        <pre><code>nano .env</code></pre>
+        <p style="color: var(--muted); font-size: 0.9em;">(O <code>nano</code> é um editor de texto que mora no Terminal — bem simples.)</p>
+      </li>
+      <li>Você vai ver um conteúdo parecido com:
+        <pre><code>AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=cole_aqui
+AWS_SECRET_ACCESS_KEY=cole_aqui</code></pre>
+      </li>
+      <li>Cole as chaves do passo anterior nos lugares certos. Use as setas do teclado para navegar.</li>
+      <li>Para salvar e sair: aperte <kbd>Ctrl</kbd> + <kbd>O</kbd>, depois <kbd>Enter</kbd>, depois <kbd>Ctrl</kbd> + <kbd>X</kbd>.</li>
+    </ol>
+    <div class="callout success">
+      <span class="callout-icon">✅</span>
+      <div class="callout-content">
+        <p>Pronto! O programa agora sabe como falar com a AWS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 8 -->
+  <section class="step" id="passo-8">
+    <div class="step-header">
+      <div class="step-number">8</div>
+      <h2>Instalar as dependências do projeto</h2>
+    </div>
+    <p>O TheNews usa algumas bibliotecas (pedacinhos de código de outras pessoas). Vamos baixar todas de uma vez.</p>
+    <ol>
+      <li>No Terminal, ainda na pasta <code>TheNews</code>, crie um "ambiente virtual" (uma caixinha isolada para esse projeto):
+        <pre><code>python3 -m venv .venv</code></pre>
+      </li>
+      <li>Ative essa caixinha:
+        <pre><code>source .venv/bin/activate</code></pre>
+        <p style="color: var(--muted); font-size: 0.9em;">Você vai ver <code>(.venv)</code> aparecer no início da linha do Terminal — é normal.</p>
+      </li>
+      <li>Instale as bibliotecas:
+        <pre><code>pip install -r requirements.txt</code></pre>
+      </li>
+      <li>Espere terminar (1 a 3 minutos, dependendo da internet).</li>
+    </ol>
+    <div class="callout tip">
+      <span class="callout-icon">🧠</span>
+      <div class="callout-content">
+        <p><strong>O que é "ativar a caixinha"?</strong> Toda vez que você abrir um Terminal novo para usar o TheNews, vai precisar entrar na pasta e ativar o ambiente:</p>
+        <pre><code>cd ~/TheNews
+source .venv/bin/activate</code></pre>
+        <p>Só isso. As bibliotecas continuam instaladas — você só precisa "entrar na sala" de novo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 9 -->
+  <section class="step" id="passo-9">
+    <div class="step-header">
+      <div class="step-number">9</div>
+      <h2>Escolher os temas das suas notícias</h2>
+    </div>
+    <p>Agora vem a parte divertida: <strong>quais assuntos você quer acompanhar?</strong></p>
+    <ol>
+      <li>Abra o arquivo de temas:
+        <pre><code>nano config/topics.yaml</code></pre>
+      </li>
+      <li>Você vai ver um exemplo. Edite à vontade — adicione, remova, traduza. O formato é simples:
+        <pre><code>topics:
+  - name: "Mercado Financeiro Brasil"
+    queries:
+      - "Ibovespa"
+      - "taxa Selic"
+      - "Banco Central"
+    languages: [pt]
+
+  - name: "Tecnologia e IA"
+    queries:
+      - "inteligência artificial"
+      - "OpenAI OR Anthropic"
+    languages: [pt, en]
+
+  - name: "Futebol Brasileiro"
+    queries:
+      - "Brasileirão"
+      - "Copa do Brasil"
+    languages: [pt]</code></pre>
+      </li>
+      <li>Salve com <kbd>Ctrl</kbd> + <kbd>O</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd> + <kbd>X</kbd>.</li>
+    </ol>
+    <div class="callout tip">
+      <span class="callout-icon">📝</span>
+      <div class="callout-content">
+        <p><strong>Dicas para escolher temas bons:</strong></p>
+        <ul>
+          <li>Use palavras-chave que você usaria numa busca: "vacina dengue", "eleições 2026", "lançamento iPhone".</li>
+          <li><code>OR</code> (em inglês, em maiúsculas) significa "ou": <code>"Lula OR Bolsonaro"</code> traz notícias de qualquer um dos dois.</li>
+          <li>Aspas duplas em volta da frase ajudam a encontrar o termo exato.</li>
+          <li>Quanto mais específico, menos lixo aparece.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 10 -->
+  <section class="step" id="passo-10">
+    <div class="step-header">
+      <div class="step-number">10</div>
+      <h2>Rodar pela primeira vez</h2>
+    </div>
+    <p>Tudo configurado! Vamos testar.</p>
+    <ol>
+      <li><strong>Teste sem custo</strong> (não chama a IA, só busca as notícias):
+        <pre><code>python -m thenews --dry-run</code></pre>
+        <p>Você deve ver várias linhas com títulos de notícias aparecendo. Se aparecer, ótimo — significa que a busca funciona.</p>
+      </li>
+      <li><strong>Rodada de verdade</strong> (chama a Claude para resumir tudo):
+        <pre><code>python -m thenews</code></pre>
+        <p>Vai demorar de 30 segundos a 2 minutos, dependendo de quantos temas e notícias.</p>
+      </li>
+      <li><strong>Abrir o resultado:</strong>
+        <ul>
+          <li><strong>Mac:</strong> <pre><code>open data/digests/index.html</code></pre></li>
+          <li><strong>Linux:</strong> <pre><code>xdg-open data/digests/index.html</code></pre></li>
+        </ul>
+        Vai abrir uma página bonita no seu navegador com as notícias do dia, organizadas por tema.</li>
+    </ol>
+    <div class="callout success">
+      <span class="callout-icon">🎊</span>
+      <div class="callout-content">
+        <p>Se você chegou até aqui e viu o HTML, <strong>parabéns</strong>: você acabou de montar seu próprio jornal personalizado, com inteligência artificial, rodando 100% no seu computador.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSO 11 -->
+  <section class="step" id="passo-11">
+    <div class="step-header">
+      <div class="step-number">11</div>
+      <h2>Agendar para rodar todo dia às 7h</h2>
+    </div>
+    <p>Você não quer ter que abrir o Terminal toda manhã. O computador faz isso pra você usando o <strong>cron</strong> — um agendador que vem de fábrica no Mac e Linux.</p>
+    <ol>
+      <li>Ainda na pasta <code>TheNews</code>, com o ambiente ativado:
+        <pre><code>bash scripts/install_cron.sh</code></pre>
+      </li>
+      <li>Confira que ficou agendado:
+        <pre><code>crontab -l</code></pre>
+        <p>Deve aparecer uma linha que começa com <code>0 7 * * *</code>. Isso significa "todo dia às 7:00 da manhã".</p>
+      </li>
+    </ol>
+    <div class="callout warn">
+      <span class="callout-icon">💻</span>
+      <div class="callout-content">
+        <p><strong>Importante:</strong> o cron só dispara se o computador estiver <strong>ligado</strong> às 7h. Se for um notebook que dorme à noite, o programa vai rodar quando você ligar a máquina de manhã. No Mac, dá para usar <code>launchd</code> para garantir execução mesmo dormindo — mas isso fica para um próximo capítulo.</p>
+      </div>
+    </div>
+    <h3>Como mudar o horário?</h3>
+    <p>Edite o agendamento:</p>
+    <pre><code>crontab -e</code></pre>
+    <p>Os 5 primeiros campos são: <strong>minuto / hora / dia / mês / dia-da-semana</strong>. Exemplo para 8:30:</p>
+    <pre><code>30 8 * * * (resto da linha igual)</code></pre>
+  </section>
+
+  <!-- PROBLEMAS -->
+  <section class="step" id="problemas">
+    <div class="step-header">
+      <div class="step-number">?</div>
+      <h2>Deu problema? Soluções comuns</h2>
+    </div>
+
+    <h3>"command not found: python3"</h3>
+    <p>O Python não foi instalado direito. Volte ao Passo 2 e tente de novo.</p>
+
+    <h3>"Could not find credentials" ou "AccessDeniedException"</h3>
+    <p>As chaves AWS estão erradas ou faltando. Confira o arquivo <code>.env</code> (Passo 7) — pode ter espaço no fim das chaves, ou aspas a mais. Abra com <code>nano .env</code> e revise.</p>
+
+    <h3>"Model not authorized" / "AccessDeniedException: Bedrock"</h3>
+    <p>Você ainda não liberou o modelo Claude. Volte ao Passo 5.</p>
+
+    <h3>O HTML abre mas está vazio</h3>
+    <p>Pode ser que naquele dia não tenha notícia nova nos seus temas. Tente rodar com <code>--dry-run</code> para ver se a busca está retornando algo. Se não, ajuste os <strong>queries</strong> em <code>topics.yaml</code> (Passo 9) para termos mais comuns.</p>
+
+    <h3>Quero parar de usar / desligar tudo</h3>
+    <ol>
+      <li>Tirar do agendamento: <code>crontab -e</code> e apague a linha do thenews.</li>
+      <li>Apagar a pasta: <code>rm -rf ~/TheNews</code>.</li>
+      <li>Desativar a chave AWS no console IAM (recomendado).</li>
+    </ol>
+
+    <h3>Como ver quanto estou gastando na AWS?</h3>
+    <p>No console AWS, busque por <code>Billing</code>. Lá tem um painel com seu gasto do mês. Para o TheNews, esperar algo como <strong>R$ 1 a R$ 5 por mês</strong> com 3-5 temas.</p>
+  </section>
+
+  <!-- GLOSSARIO -->
+  <section class="glossary" id="glossario">
+    <h2 style="margin-top:0">Glossário (palavras estranhas)</h2>
+    <dl>
+      <dt>Terminal</dt>
+      <dd>Janela preta (ou colorida) onde você digita comandos em vez de clicar. Parece coisa de filme dos anos 90, mas é a forma mais rápida de instalar e rodar programas.</dd>
+
+      <dt>Python</dt>
+      <dd>Uma linguagem de programação. Pense nela como o "idioma" em que o TheNews foi escrito — instalar Python é como instalar o tradutor.</dd>
+
+      <dt>Comando</dt>
+      <dd>Uma instrução que você digita no Terminal. Ex.: <code>cd ~</code> é o comando "vá para a minha pasta pessoal".</dd>
+
+      <dt>Pasta / diretório</dt>
+      <dd>A mesma coisa que pasta no Finder/Arquivos. No Terminal, geralmente se chama "diretório".</dd>
+
+      <dt>AWS</dt>
+      <dd>Amazon Web Services. É o serviço de computação em nuvem da Amazon. A inteligência artificial roda lá em vez de no seu PC porque é muito pesada.</dd>
+
+      <dt>Bedrock</dt>
+      <dd>O produto da AWS que dá acesso a modelos de IA (como a Claude). É só o nome do menu onde você liga isso.</dd>
+
+      <dt>Claude</dt>
+      <dd>A inteligência artificial da empresa Anthropic. Aqui ela faz o resumo das notícias.</dd>
+
+      <dt>Cron</dt>
+      <dd>Um robôzinho que vem dentro do Mac/Linux. Você fala "rode isso todo dia às 7h" e ele faz, mesmo que você esteja dormindo.</dd>
+
+      <dt>Ambiente virtual (.venv)</dt>
+      <dd>Uma "salinha isolada" para o projeto, para que as bibliotecas que ele usa não atrapalhem outros programas no seu computador. Boa prática.</dd>
+
+      <dt>HTML</dt>
+      <dd>O tipo de arquivo de uma página de internet. O TheNews gera um arquivo HTML por dia, e você abre no navegador como se fosse um site.</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Tutorial do <strong>TheNews</strong> · feito para iniciantes · qualquer dúvida, abra uma issue no <a href="https://github.com/JoaoMoog/TheNews/issues" target="_blank">GitHub do projeto</a>.</p>
+</footer>
+
+<script>
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = scrolled + '%';
+  });
+</script>
+</body>
+</html>
