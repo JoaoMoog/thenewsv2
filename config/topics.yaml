@@ -1,0 +1,29 @@
+# TheNews — configuração de temas.
+# Edite livremente. Cada tópico vira uma seção no digest diário.
+
+defaults:
+  lookback_hours: 24            # janela de busca (últimas N horas)
+  max_articles_per_topic: 10    # quantos artigos finais entram no digest por tópico
+  languages: [pt, en]           # idiomas padrão (cada um é uma busca separada)
+  dedup_ttl_days: 30            # quanto tempo lembrar de uma notícia já vista (dias)
+
+topics:
+  - name: "Inteligência Artificial"
+    queries:
+      - "inteligência artificial"
+      - "artificial intelligence"
+      - "Anthropic OR OpenAI OR DeepMind"
+
+  - name: "Mercado Financeiro Brasil"
+    queries:
+      - "Ibovespa"
+      - "Banco Central do Brasil"
+      - "taxa Selic"
+    languages: [pt]
+
+  - name: "Espaço"
+    queries:
+      - "SpaceX"
+      - "NASA"
+      - "Blue Origin"
+    languages: [en]

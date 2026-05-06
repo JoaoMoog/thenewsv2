@@ -1,0 +1,136 @@
+from __future__ import annotations
+
+import json
+import logging
+import os
+import random
+import re
+import time
+from typing import Any
+
+import boto3
+from botocore.config import Config as BotoConfig
+from botocore.exceptions import ClientError
+
+from ..models import Article
+from ..storage.files import Storage
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_MODEL_ID = "anthropic.claude-haiku-4-5-20251001-v1:0"
+RETRYABLE_ERRORS = {"ThrottlingException", "ServiceUnavailableException", "ModelTimeoutException"}
+
+PROMPT_TEMPLATE = """Você recebe um artigo de notícia e um tópico de interesse.
+
+Tópico: {topic}
+Título: {title}
+Fonte: {source}
+Resumo bruto (do feed): {raw}
+
+Devolva APENAS um JSON válido com este formato exato (sem texto antes ou depois):
+{{
+  "summary": ["bullet 1", "bullet 2", "bullet 3"],
+  "relevance": <inteiro de 0 a 10>
+}}
+
+Regras:
+- "summary": 3 bullets em português do Brasil, cada um com no máximo 25 palavras, focados no fato concreto.
+- "relevance": quão relevante o artigo é para o tópico "{topic}" (0 = nada relevante, 10 = altamente relevante).
+- Se o resumo bruto estiver vazio ou irrelevante, infira a partir do título e dê uma relevância conservadora.
+"""
+
+
+class BedrockClient:
+    def __init__(
+        self,
+        *,
+        region: str | None = None,
+        model_id: str | None = None,
+        storage: Storage | None = None,
+        max_retries: int = 3,
+    ) -> None:
+        region = region or os.environ.get("AWS_REGION", "us-east-1")
+        self.model_id = model_id or os.environ.get("BEDROCK_MODEL_ID", DEFAULT_MODEL_ID)
+        self.storage = storage
+        self.max_retries = max_retries
+        boto_config = BotoConfig(
+            retries={"max_attempts": 1, "mode": "standard"},
+            read_timeout=60,
+            connect_timeout=10,
+        )
+        self.client = boto3.client("bedrock-runtime", region_name=region, config=boto_config)
+
+    def summarize_and_score(self, article: Article) -> dict[str, Any]:
+        if self.storage:
+            cached = self.storage.cache_get(article.hash)
+            if cached:
+                return cached
+
+        prompt = PROMPT_TEMPLATE.format(
+            topic=article.topic,
+            title=article.title,
+            source=article.source,
+            raw=(article.raw_summary or "").strip() or "(sem resumo)",
+        )
+
+        body = json.dumps(
+            {
+                "anthropic_version": "bedrock-2023-05-31",
+                "max_tokens": 400,
+                "temperature": 0.2,
+                "messages": [{"role": "user", "content": prompt}],
+            }
+        )
+
+        text = self._invoke_with_retry(body)
+        parsed = _parse_response(text)
+
+        if self.storage:
+            self.storage.cache_set(article.hash, parsed)
+        return parsed
+
+    def _invoke_with_retry(self, body: str) -> str:
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                resp = self.client.invoke_model(modelId=self.model_id, body=body)
+                payload = json.loads(resp["body"].read())
+                # Anthropic Messages API on Bedrock returns content blocks
+                content = payload.get("content") or []
+                for block in content:
+                    if block.get("type") == "text":
+                        return block.get("text", "")
+                return ""
+            except ClientError as e:
+                code = e.response.get("Error", {}).get("Code", "")
+                if code in RETRYABLE_ERRORS and attempt < self.max_retries:
+                    backoff = (2 ** (attempt - 1)) + random.random()
+                    logger.warning("Bedrock %s — retry %d em %.1fs", code, attempt, backoff)
+                    time.sleep(backoff)
+                    continue
+                raise
+
+
+def _parse_response(text: str) -> dict[str, Any]:
+    text = text.strip()
+    # extrai o primeiro bloco JSON encontrado (modelo às vezes adiciona texto)
+    match = re.search(r"\{.*\}", text, re.DOTALL)
+    if match:
+        text = match.group(0)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        logger.warning("Resposta não-JSON do Bedrock: %r", text[:200])
+        return {"summary": [], "relevance": 0}
+
+    summary = data.get("summary") or []
+    if isinstance(summary, str):
+        summary = [s.strip() for s in summary.split("\n") if s.strip()]
+    summary = [str(s).strip().lstrip("-•").strip() for s in summary][:5]
+
+    try:
+        relevance = float(data.get("relevance", 0))
+    except (TypeError, ValueError):
+        relevance = 0.0
+    relevance = max(0.0, min(10.0, relevance))
+
+    return {"summary": summary, "relevance": relevance}

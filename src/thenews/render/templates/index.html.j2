@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheNews — Histórico</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TheNews</h1>
+      <div class="meta">{{ entries|length }} digest{{ "s" if entries|length != 1 else "" }}</div>
+    </header>
+
+    {% if entries %}
+    <ul class="history">
+      {% for e in entries %}
+      <li>
+        <a href="{{ e.date }}.html">{{ e.date }}</a>
+        <span class="count">{{ e.count }} notícia{{ "s" if e.count != 1 else "" }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Nenhum digest ainda. Rode <code>python -m thenews</code>.</p>
+    {% endif %}
+
+    <footer>Gerado por TheNews · {{ generated_at }}</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheNews — {{ digest.date }}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TheNews — {{ digest.date }}</h1>
+      <div class="meta">{{ digest.total_articles }} notícia{{ "s" if digest.total_articles != 1 else "" }} em {{ digest.topics|length }} tópico{{ "s" if digest.topics|length != 1 else "" }}</div>
+      <nav>
+        <a href="index.html">← Histórico</a>
+        {% if prev_date %}<a href="{{ prev_date }}.html">‹ {{ prev_date }}</a>{% endif %}
+        {% if next_date %}<a href="{{ next_date }}.html">{{ next_date }} ›</a>{% endif %}
+      </nav>
+    </header>
+
+    {% for td in digest.topics %}
+    <section class="topic">
+      <h2>{{ td.topic }}</h2>
+      {% if not td.articles %}
+      <p class="empty">Nada relevante hoje.</p>
+      {% endif %}
+      {% for a in td.articles %}
+      <article class="card">
+        <div class="title">
+          <h3><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></h3>
+          <span class="score {{ score_class(a.relevance) }}">{{ a.relevance | round(0, 'floor') | int }}</span>
+        </div>
+        <div class="meta">
+          {{ a.source }}
+          {% if a.published_at %} · {{ a.published_at.strftime('%H:%M') }}{% endif %}
+          · <span class="badge">{{ a.language|upper }}</span>
+          {% if a.cluster_size > 1 %}<span class="badge">+{{ a.cluster_size - 1 }} fonte{{ "s" if a.cluster_size > 2 else "" }}</span>{% endif %}
+        </div>
+        {% if a.ai_summary %}
+        <ul>
+          {% for bullet in a.ai_summary %}<li>{{ bullet }}</li>{% endfor %}
+        </ul>
+        {% elif a.error %}
+        <div class="error">⚠ Não foi possível resumir: {{ a.error }}</div>
+        {% endif %}
+        {% if a.alternates %}
+        <div class="alternates">
+          Também em:
+          {% for alt in a.alternates %}<a href="{{ alt.url }}" target="_blank" rel="noopener noreferrer">{{ alt.source }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    <footer>Gerado por TheNews · {{ generated_at }}</footer>
+  </div>
+</body>
+</html>
