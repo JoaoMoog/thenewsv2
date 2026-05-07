@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Como usar o TheNews — Guia passo a passo</title>
+<title>Como usar o TheNews — Guia passo a passo (Windows)</title>
 <style>
   :root {
     --bg: #fafaf7;
@@ -267,29 +267,6 @@
     font-size: 0.85em;
     box-shadow: 0 1px 0 rgba(0,0,0,.05);
   }
-  .os-tabs {
-    display: flex;
-    gap: 4px;
-    background: var(--bg);
-    padding: 4px;
-    border-radius: 10px;
-    margin: 16px 0;
-    border: 1px solid var(--border);
-  }
-  .os-tab {
-    flex: 1;
-    text-align: center;
-    padding: 8px 12px;
-    border-radius: 7px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .os-tab.active {
-    background: var(--card);
-    color: var(--text);
-    box-shadow: var(--shadow);
-  }
   .footer {
     text-align: center;
     padding: 40px 24px 60px;
@@ -339,7 +316,7 @@
 <div class="progress-bar" id="progress"></div>
 
 <header class="hero">
-  <div class="badge">Guia para iniciantes — leve do zero ao primeiro digest</div>
+  <div class="badge">Guia para iniciantes — Windows 10 e 11</div>
   <h1>Como usar o TheNews</h1>
   <p>Um passo a passo com cliques, telas e comandos prontos para copiar. Você não precisa saber nada de programação para terminar este tutorial.</p>
 </header>
@@ -350,16 +327,17 @@
     <h2>Sumário</h2>
     <ol>
       <li><a href="#passo-1">O que é o TheNews</a></li>
-      <li><a href="#passo-2">Instalar o Python no seu computador</a></li>
-      <li><a href="#passo-3">Baixar o projeto TheNews</a></li>
-      <li><a href="#passo-4">Criar uma conta na AWS</a></li>
-      <li><a href="#passo-5">Liberar o modelo Claude na Bedrock</a></li>
-      <li><a href="#passo-6">Pegar suas chaves de acesso</a></li>
-      <li><a href="#passo-7">Configurar as chaves no computador</a></li>
-      <li><a href="#passo-8">Instalar as dependências do projeto</a></li>
-      <li><a href="#passo-9">Escolher os temas das suas notícias</a></li>
-      <li><a href="#passo-10">Rodar pela primeira vez</a></li>
-      <li><a href="#passo-11">Agendar para rodar todo dia às 7h</a></li>
+      <li><a href="#passo-2">Instalar o Python no Windows</a></li>
+      <li><a href="#passo-3">Instalar o Git no Windows</a></li>
+      <li><a href="#passo-4">Baixar o projeto TheNews</a></li>
+      <li><a href="#passo-5">Criar uma conta na AWS</a></li>
+      <li><a href="#passo-6">Liberar o modelo Claude na Bedrock</a></li>
+      <li><a href="#passo-7">Pegar suas chaves de acesso</a></li>
+      <li><a href="#passo-8">Configurar as chaves no computador</a></li>
+      <li><a href="#passo-9">Instalar as dependências do projeto</a></li>
+      <li><a href="#passo-10">Escolher os temas das suas notícias</a></li>
+      <li><a href="#passo-11">Rodar pela primeira vez</a></li>
+      <li><a href="#passo-12">Agendar para rodar todo dia às 7h</a></li>
       <li><a href="#problemas">Deu problema? Soluções comuns</a></li>
       <li><a href="#glossario">Glossário (palavras estranhas)</a></li>
     </ol>
@@ -375,7 +353,7 @@
     <ul>
       <li>Vai até o Google News e procura notícias dos <strong>temas que você escolheu</strong> (por exemplo: "Inteligência Artificial", "Mercado Financeiro", "Espaço").</li>
       <li>Pede a uma inteligência artificial (a <strong>Claude</strong>, da Anthropic, rodando dentro da AWS) para <strong>resumir cada notícia em 3 tópicos curtos</strong>.</li>
-      <li>Junta tudo num <strong>arquivo HTML bonito</strong> que você abre no seu navegador (Chrome, Safari, Firefox).</li>
+      <li>Junta tudo num <strong>arquivo HTML bonito</strong> que você abre no Microsoft Edge, Chrome ou Firefox.</li>
       <li>Não repete uma notícia que já apareceu nos últimos 30 dias.</li>
     </ul>
     <div class="callout tip">
@@ -385,45 +363,50 @@
       </div>
     </div>
     <div class="callout warn">
-      <span class="callout-icon">⚠️</span>
+      <span class="callout-icon">🪟</span>
       <div class="callout-content">
-        <p>Este tutorial assume que você está em um <strong>Mac</strong> ou <strong>Linux</strong>. Se você usa Windows, instale antes o <a href="https://learn.microsoft.com/pt-br/windows/wsl/install" target="_blank">WSL (Subsistema Linux)</a> e siga este tutorial dentro dele — vai funcionar igualzinho.</p>
+        <p>Este tutorial é exclusivo para <strong>Windows 10 ou Windows 11</strong>. Vamos usar o <strong>PowerShell</strong>, que já vem instalado no seu Windows. Não precisa baixar terminal nenhum.</p>
       </div>
     </div>
+    <h3>Como abrir o PowerShell (você vai usar bastante)</h3>
+    <ol>
+      <li>Aperte a tecla <kbd>⊞ Windows</kbd> no teclado.</li>
+      <li>Comece a digitar <strong>PowerShell</strong>.</li>
+      <li>Clique em <span class="click-action">Windows PowerShell</span> no resultado da busca.</li>
+      <li>Vai abrir uma janela azul (ou preta) com texto. <strong>É essa janela.</strong></li>
+    </ol>
+    <p>A partir daqui, sempre que o tutorial mandar "abrir o PowerShell", siga esse caminho.</p>
   </section>
 
   <!-- PASSO 2 -->
   <section class="step" id="passo-2">
     <div class="step-header">
       <div class="step-number">2</div>
-      <h2>Instalar o Python no seu computador</h2>
+      <h2>Instalar o Python no Windows</h2>
     </div>
-    <p>Python é a "linguagem" em que o TheNews foi escrito. Sem ele, o programa não roda. A boa notícia: instalar leva 3 minutos.</p>
-
-    <h3>No Mac</h3>
+    <p>Python é a "linguagem" em que o TheNews foi escrito. Sem ele, o programa não roda.</p>
     <ol>
-      <li>Abra o <strong>Terminal</strong>. Para encontrá-lo: aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <code>Terminal</code> e tecle <kbd>Enter</kbd>.</li>
-      <li>Cole o comando abaixo e tecle <kbd>Enter</kbd>. Ele vai instalar o <strong>Homebrew</strong> (uma "loja de programas" para o terminal):
-        <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
-      </li>
-      <li>Quando terminar, instale o Python:
-        <pre><code>brew install python@3.11</code></pre>
-      </li>
+      <li>Abra seu navegador e acesse: <a href="https://www.python.org/downloads/" target="_blank">https://www.python.org/downloads/</a></li>
+      <li>Clique no botão amarelo grande <span class="click-action">Download Python 3.X.X</span> (a versão mais recente serve).</li>
+      <li>Quando o arquivo terminar de baixar, clique nele duas vezes para abrir o instalador.</li>
+      <li><strong>MUITO IMPORTANTE:</strong> antes de clicar em "Install Now", marque a caixinha embaixo escrita <span class="click-action">☑ Add python.exe to PATH</span>. Sem isso, o resto do tutorial não vai funcionar.</li>
+      <li>Clique em <span class="click-action">Install Now</span> e aguarde.</li>
+      <li>Quando terminar, clique em <span class="click-action">Close</span>.</li>
     </ol>
-
-    <h3>No Linux (Ubuntu/Debian)</h3>
-    <ol>
-      <li>Abra o Terminal (geralmente <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>).</li>
-      <li>Cole:
-        <pre><code>sudo apt update && sudo apt install -y python3.11 python3.11-venv git</code></pre>
-      </li>
-    </ol>
-
+    <div class="callout danger">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-content">
+        <p>Se você esqueceu de marcar a caixinha "Add to PATH", desinstale o Python pelo Painel de Controle e instale de novo, dessa vez com a caixinha marcada. É o erro mais comum desse passo.</p>
+      </div>
+    </div>
     <h3>Confirme que deu certo</h3>
-    <p>No Terminal, digite:</p>
-    <pre><code>python3 --version</code></pre>
-    <p>Deve aparecer algo como <code>Python 3.11.x</code>. Se aparecer, perfeito — pode ir para o próximo passo.</p>
-
+    <ol>
+      <li>Abra o PowerShell (lembra do passo 1?).</li>
+      <li>Digite o comando abaixo e tecle <kbd>Enter</kbd>:
+        <pre><code>python --version</code></pre>
+      </li>
+      <li>Deve aparecer algo como <code>Python 3.12.x</code>. Se aparecer, perfeito.</li>
+    </ol>
     <div class="callout success">
       <span class="callout-icon">✅</span>
       <div class="callout-content">
@@ -436,14 +419,33 @@
   <section class="step" id="passo-3">
     <div class="step-header">
       <div class="step-number">3</div>
+      <h2>Instalar o Git no Windows</h2>
+    </div>
+    <p>O <strong>Git</strong> é o programa que vai baixar o projeto do TheNews da internet para o seu computador. Vai junto.</p>
+    <ol>
+      <li>Acesse: <a href="https://git-scm.com/download/win" target="_blank">https://git-scm.com/download/win</a></li>
+      <li>O download começa sozinho. Quando terminar, clique no arquivo para abrir o instalador.</li>
+      <li>Vão aparecer várias telas com opções. Pode clicar <span class="click-action">Next</span> em todas — os padrões funcionam bem.</li>
+      <li>Na última tela, clique <span class="click-action">Install</span> e espere terminar.</li>
+      <li>Clique <span class="click-action">Finish</span>.</li>
+    </ol>
+    <h3>Confirme que deu certo</h3>
+    <p>Feche e reabra o PowerShell (importante! ele só "vê" o Git depois de reiniciar). Depois digite:</p>
+    <pre><code>git --version</code></pre>
+    <p>Deve aparecer algo como <code>git version 2.4X.X</code>.</p>
+  </section>
+
+  <!-- PASSO 4 -->
+  <section class="step" id="passo-4">
+    <div class="step-header">
+      <div class="step-number">4</div>
       <h2>Baixar o projeto TheNews</h2>
     </div>
     <p>Agora vamos colocar o programa na sua máquina.</p>
     <ol>
-      <li>Continue no Terminal aberto.</li>
-      <li>Vá até a sua pasta pessoal:
-        <pre><code>cd ~</code></pre>
-        <p style="color: var(--muted); font-size: 0.9em;">(O sinal <code>~</code> é um atalho para a sua pasta de usuário.)</p>
+      <li>No PowerShell, vá até a sua pasta de usuário:
+        <pre><code>cd $HOME</code></pre>
+        <p style="color: var(--muted); font-size: 0.9em;">Isso te leva para <code>C:\Users\seu-nome</code>.</p>
       </li>
       <li>Baixe o projeto:
         <pre><code>git clone https://github.com/JoaoMoog/TheNews.git</code></pre>
@@ -455,15 +457,15 @@
     <div class="callout tip">
       <span class="callout-icon">📁</span>
       <div class="callout-content">
-        <p>Pronto! O programa agora vive em <code>/Users/seu-nome/TheNews</code> (Mac) ou <code>/home/seu-nome/TheNews</code> (Linux). Você pode abrir essa pasta no Finder/Arquivos para ver os arquivos.</p>
+        <p>Pronto! O programa agora vive em <code>C:\Users\seu-nome\TheNews</code>. Você pode abrir essa pasta no Explorador de Arquivos para ver o que tem dentro.</p>
       </div>
     </div>
   </section>
 
-  <!-- PASSO 4 -->
-  <section class="step" id="passo-4">
+  <!-- PASSO 5 -->
+  <section class="step" id="passo-5">
     <div class="step-header">
-      <div class="step-number">4</div>
+      <div class="step-number">5</div>
       <h2>Criar uma conta na AWS</h2>
     </div>
     <p>A <strong>AWS</strong> (Amazon Web Services) é onde a inteligência artificial vai rodar. Você precisa de uma conta — é grátis para criar e dá crédito inicial.</p>
@@ -491,10 +493,10 @@
     </div>
   </section>
 
-  <!-- PASSO 5 -->
-  <section class="step" id="passo-5">
+  <!-- PASSO 6 -->
+  <section class="step" id="passo-6">
     <div class="step-header">
-      <div class="step-number">5</div>
+      <div class="step-number">6</div>
       <h2>Liberar o modelo Claude na Bedrock</h2>
     </div>
     <p>A AWS tem um serviço chamado <strong>Bedrock</strong>, que é onde a Claude (a inteligência artificial) mora. Por segurança, ele vem desligado por padrão. Vamos ligar.</p>
@@ -515,10 +517,10 @@
     </div>
   </section>
 
-  <!-- PASSO 6 -->
-  <section class="step" id="passo-6">
+  <!-- PASSO 7 -->
+  <section class="step" id="passo-7">
     <div class="step-header">
-      <div class="step-number">6</div>
+      <div class="step-number">7</div>
       <h2>Pegar suas chaves de acesso</h2>
     </div>
     <p>Para o programa no seu computador conversar com a AWS, ele precisa de uma <strong>chave de acesso</strong> (como uma senha especial só para programas).</p>
@@ -545,29 +547,28 @@
     </div>
   </section>
 
-  <!-- PASSO 7 -->
-  <section class="step" id="passo-7">
+  <!-- PASSO 8 -->
+  <section class="step" id="passo-8">
     <div class="step-header">
-      <div class="step-number">7</div>
+      <div class="step-number">8</div>
       <h2>Configurar as chaves no computador</h2>
     </div>
     <p>Agora vamos ensinar o seu computador a usar essas chaves.</p>
     <ol>
-      <li>Volte ao Terminal (deve estar dentro da pasta <code>TheNews</code>).</li>
+      <li>Volte ao PowerShell (deve estar dentro da pasta <code>TheNews</code>; se não estiver, digite <code>cd $HOME\TheNews</code>).</li>
       <li>Crie o arquivo de configuração copiando o exemplo:
-        <pre><code>cp .env.example .env</code></pre>
+        <pre><code>copy .env.example .env</code></pre>
       </li>
-      <li>Abra esse arquivo num editor simples:
-        <pre><code>nano .env</code></pre>
-        <p style="color: var(--muted); font-size: 0.9em;">(O <code>nano</code> é um editor de texto que mora no Terminal — bem simples.)</p>
+      <li>Abra esse arquivo no Bloco de Notas:
+        <pre><code>notepad .env</code></pre>
       </li>
-      <li>Você vai ver um conteúdo parecido com:
+      <li>Vai abrir o Bloco de Notas com algo parecido com:
         <pre><code>AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=cole_aqui
 AWS_SECRET_ACCESS_KEY=cole_aqui</code></pre>
       </li>
-      <li>Cole as chaves do passo anterior nos lugares certos. Use as setas do teclado para navegar.</li>
-      <li>Para salvar e sair: aperte <kbd>Ctrl</kbd> + <kbd>O</kbd>, depois <kbd>Enter</kbd>, depois <kbd>Ctrl</kbd> + <kbd>X</kbd>.</li>
+      <li>Substitua <code>cole_aqui</code> pelas chaves do passo anterior. Cuidado para <strong>não deixar espaços antes ou depois</strong> das chaves.</li>
+      <li>Salve com <kbd>Ctrl</kbd> + <kbd>S</kbd> e feche o Bloco de Notas.</li>
     </ol>
     <div class="callout success">
       <span class="callout-icon">✅</span>
@@ -577,47 +578,55 @@ AWS_SECRET_ACCESS_KEY=cole_aqui</code></pre>
     </div>
   </section>
 
-  <!-- PASSO 8 -->
-  <section class="step" id="passo-8">
+  <!-- PASSO 9 -->
+  <section class="step" id="passo-9">
     <div class="step-header">
-      <div class="step-number">8</div>
+      <div class="step-number">9</div>
       <h2>Instalar as dependências do projeto</h2>
     </div>
     <p>O TheNews usa algumas bibliotecas (pedacinhos de código de outras pessoas). Vamos baixar todas de uma vez.</p>
     <ol>
-      <li>No Terminal, ainda na pasta <code>TheNews</code>, crie um "ambiente virtual" (uma caixinha isolada para esse projeto):
-        <pre><code>python3 -m venv .venv</code></pre>
+      <li>No PowerShell, ainda na pasta <code>TheNews</code>, crie um "ambiente virtual" (uma caixinha isolada para esse projeto):
+        <pre><code>python -m venv .venv</code></pre>
       </li>
       <li>Ative essa caixinha:
-        <pre><code>source .venv/bin/activate</code></pre>
-        <p style="color: var(--muted); font-size: 0.9em;">Você vai ver <code>(.venv)</code> aparecer no início da linha do Terminal — é normal.</p>
+        <pre><code>.venv\Scripts\Activate.ps1</code></pre>
+        <p style="color: var(--muted); font-size: 0.9em;">Você vai ver <code>(.venv)</code> aparecer no início da linha do PowerShell — é normal e bom sinal.</p>
       </li>
       <li>Instale as bibliotecas:
         <pre><code>pip install -r requirements.txt</code></pre>
       </li>
       <li>Espere terminar (1 a 3 minutos, dependendo da internet).</li>
     </ol>
+    <div class="callout warn">
+      <span class="callout-icon">🔐</span>
+      <div class="callout-content">
+        <p>Se aparecer um erro vermelho falando de <strong>"execution policy"</strong> na hora de ativar a caixinha, rode este comando uma vez (libera scripts apenas para o seu usuário) e tente de novo:</p>
+        <pre><code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code></pre>
+        <p>Quando perguntar, digite <code>S</code> e tecle <kbd>Enter</kbd>.</p>
+      </div>
+    </div>
     <div class="callout tip">
       <span class="callout-icon">🧠</span>
       <div class="callout-content">
-        <p><strong>O que é "ativar a caixinha"?</strong> Toda vez que você abrir um Terminal novo para usar o TheNews, vai precisar entrar na pasta e ativar o ambiente:</p>
-        <pre><code>cd ~/TheNews
-source .venv/bin/activate</code></pre>
+        <p><strong>O que é "ativar a caixinha"?</strong> Toda vez que você abrir um PowerShell novo para usar o TheNews, vai precisar entrar na pasta e ativar o ambiente:</p>
+        <pre><code>cd $HOME\TheNews
+.venv\Scripts\Activate.ps1</code></pre>
         <p>Só isso. As bibliotecas continuam instaladas — você só precisa "entrar na sala" de novo.</p>
       </div>
     </div>
   </section>
 
-  <!-- PASSO 9 -->
-  <section class="step" id="passo-9">
+  <!-- PASSO 10 -->
+  <section class="step" id="passo-10">
     <div class="step-header">
-      <div class="step-number">9</div>
+      <div class="step-number">10</div>
       <h2>Escolher os temas das suas notícias</h2>
     </div>
     <p>Agora vem a parte divertida: <strong>quais assuntos você quer acompanhar?</strong></p>
     <ol>
-      <li>Abra o arquivo de temas:
-        <pre><code>nano config/topics.yaml</code></pre>
+      <li>Abra o arquivo de temas no Bloco de Notas:
+        <pre><code>notepad config\topics.yaml</code></pre>
       </li>
       <li>Você vai ver um exemplo. Edite à vontade — adicione, remova, traduza. O formato é simples:
         <pre><code>topics:
@@ -640,7 +649,7 @@ source .venv/bin/activate</code></pre>
       - "Copa do Brasil"
     languages: [pt]</code></pre>
       </li>
-      <li>Salve com <kbd>Ctrl</kbd> + <kbd>O</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd> + <kbd>X</kbd>.</li>
+      <li>Salve com <kbd>Ctrl</kbd> + <kbd>S</kbd> e feche.</li>
     </ol>
     <div class="callout tip">
       <span class="callout-icon">📝</span>
@@ -654,12 +663,18 @@ source .venv/bin/activate</code></pre>
         </ul>
       </div>
     </div>
+    <div class="callout danger">
+      <span class="callout-icon">📐</span>
+      <div class="callout-content">
+        <p><strong>Cuidado com a indentação:</strong> o arquivo <code>topics.yaml</code> usa <strong>espaços</strong> (não Tab) para alinhar as linhas. Se você bagunçar os espaços, o programa reclama. Copie o exemplo acima exatamente como está e só troque os textos.</p>
+      </div>
+    </div>
   </section>
 
-  <!-- PASSO 10 -->
-  <section class="step" id="passo-10">
+  <!-- PASSO 11 -->
+  <section class="step" id="passo-11">
     <div class="step-header">
-      <div class="step-number">10</div>
+      <div class="step-number">11</div>
       <h2>Rodar pela primeira vez</h2>
     </div>
     <p>Tudo configurado! Vamos testar.</p>
@@ -673,11 +688,9 @@ source .venv/bin/activate</code></pre>
         <p>Vai demorar de 30 segundos a 2 minutos, dependendo de quantos temas e notícias.</p>
       </li>
       <li><strong>Abrir o resultado:</strong>
-        <ul>
-          <li><strong>Mac:</strong> <pre><code>open data/digests/index.html</code></pre></li>
-          <li><strong>Linux:</strong> <pre><code>xdg-open data/digests/index.html</code></pre></li>
-        </ul>
-        Vai abrir uma página bonita no seu navegador com as notícias do dia, organizadas por tema.</li>
+        <pre><code>start data\digests\index.html</code></pre>
+        <p>Vai abrir uma página bonita no seu navegador padrão (Edge, Chrome, etc.) com as notícias do dia, organizadas por tema.</p>
+      </li>
     </ol>
     <div class="callout success">
       <span class="callout-icon">🎊</span>
@@ -687,33 +700,72 @@ source .venv/bin/activate</code></pre>
     </div>
   </section>
 
-  <!-- PASSO 11 -->
-  <section class="step" id="passo-11">
+  <!-- PASSO 12 -->
+  <section class="step" id="passo-12">
     <div class="step-header">
-      <div class="step-number">11</div>
+      <div class="step-number">12</div>
       <h2>Agendar para rodar todo dia às 7h</h2>
     </div>
-    <p>Você não quer ter que abrir o Terminal toda manhã. O computador faz isso pra você usando o <strong>cron</strong> — um agendador que vem de fábrica no Mac e Linux.</p>
+    <p>Você não quer ter que abrir o PowerShell toda manhã. O Windows tem um agendador embutido chamado <strong>Agendador de Tarefas</strong> que faz isso pra você.</p>
+
+    <h3>Jeito fácil — comando único no PowerShell</h3>
     <ol>
-      <li>Ainda na pasta <code>TheNews</code>, com o ambiente ativado:
-        <pre><code>bash scripts/install_cron.sh</code></pre>
+      <li>Feche e abra o PowerShell <strong>como administrador</strong>:
+        <ul>
+          <li>Aperte <kbd>⊞ Windows</kbd>, digite <code>PowerShell</code>.</li>
+          <li>Clique com o botão <strong>direito</strong> em "Windows PowerShell".</li>
+          <li>Escolha <span class="click-action">Executar como administrador</span>.</li>
+          <li>Aceite o aviso azul de segurança.</li>
+        </ul>
       </li>
-      <li>Confira que ficou agendado:
-        <pre><code>crontab -l</code></pre>
-        <p>Deve aparecer uma linha que começa com <code>0 7 * * *</code>. Isso significa "todo dia às 7:00 da manhã".</p>
+      <li>Cole o bloco abaixo inteiro e tecle <kbd>Enter</kbd>. Ele cria a tarefa automaticamente:
+        <pre><code>$pasta = "$HOME\TheNews"
+$python = "$pasta\.venv\Scripts\python.exe"
+$action = New-ScheduledTaskAction -Execute $python `
+  -Argument "-m thenews" -WorkingDirectory $pasta
+$trigger = New-ScheduledTaskTrigger -Daily -At 7am
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable `
+  -DontStopIfGoingOnBatteries -AllowStartIfOnBatteries
+Register-ScheduledTask -TaskName "TheNews" -Action $action `
+  -Trigger $trigger -Settings $settings -Description "Bot diário de notícias"</code></pre>
+      </li>
+      <li>Pronto! Confira que ficou:
+        <pre><code>Get-ScheduledTask -TaskName "TheNews"</code></pre>
+        <p>Deve mostrar uma linha com <code>State: Ready</code>.</p>
       </li>
     </ol>
+
+    <h3>Jeito visual — pelo Agendador de Tarefas</h3>
+    <p>Se preferir clicar:</p>
+    <ol>
+      <li>Aperte <kbd>⊞ Windows</kbd>, digite <strong>Agendador de Tarefas</strong> e abra.</li>
+      <li>No menu da direita, clique <span class="click-action">Criar Tarefa Básica…</span></li>
+      <li>Nome: <code>TheNews</code>. Clique <span class="click-action">Avançar</span>.</li>
+      <li>Disparador: <span class="click-action">Diariamente</span> → <span class="click-action">Avançar</span>.</li>
+      <li>Hora de início: <code>07:00:00</code>. <span class="click-action">Avançar</span>.</li>
+      <li>Ação: <span class="click-action">Iniciar um programa</span> → <span class="click-action">Avançar</span>.</li>
+      <li>Em <strong>Programa/script</strong>, cole (substituindo <code>SEU-USUARIO</code>):
+        <pre><code>C:\Users\SEU-USUARIO\TheNews\.venv\Scripts\python.exe</code></pre>
+      </li>
+      <li>Em <strong>Adicionar argumentos</strong>:
+        <pre><code>-m thenews</code></pre>
+      </li>
+      <li>Em <strong>Iniciar em</strong>:
+        <pre><code>C:\Users\SEU-USUARIO\TheNews</code></pre>
+      </li>
+      <li>Clique <span class="click-action">Avançar</span> e depois <span class="click-action">Concluir</span>.</li>
+    </ol>
+
     <div class="callout warn">
       <span class="callout-icon">💻</span>
       <div class="callout-content">
-        <p><strong>Importante:</strong> o cron só dispara se o computador estiver <strong>ligado</strong> às 7h. Se for um notebook que dorme à noite, o programa vai rodar quando você ligar a máquina de manhã. No Mac, dá para usar <code>launchd</code> para garantir execução mesmo dormindo — mas isso fica para um próximo capítulo.</p>
+        <p><strong>Importante:</strong> a tarefa só dispara se o computador estiver <strong>ligado</strong> às 7h. Se for um notebook que dorme à noite, o programa vai rodar quando você ligar a máquina de manhã (a configuração <code>StartWhenAvailable</code> garante isso).</p>
       </div>
     </div>
-    <h3>Como mudar o horário?</h3>
-    <p>Edite o agendamento:</p>
-    <pre><code>crontab -e</code></pre>
-    <p>Os 5 primeiros campos são: <strong>minuto / hora / dia / mês / dia-da-semana</strong>. Exemplo para 8:30:</p>
-    <pre><code>30 8 * * * (resto da linha igual)</code></pre>
+
+    <h3>Como apagar essa tarefa?</h3>
+    <p>No PowerShell (admin):</p>
+    <pre><code>Unregister-ScheduledTask -TaskName "TheNews" -Confirm:$false</code></pre>
   </section>
 
   <!-- PROBLEMAS -->
@@ -723,44 +775,66 @@ source .venv/bin/activate</code></pre>
       <h2>Deu problema? Soluções comuns</h2>
     </div>
 
-    <h3>"command not found: python3"</h3>
-    <p>O Python não foi instalado direito. Volte ao Passo 2 e tente de novo.</p>
+    <h3>"O termo 'python' não é reconhecido como nome de cmdlet…"</h3>
+    <p>O Python não foi adicionado ao PATH na instalação. Volte ao Passo 2, desinstale o Python pelo Painel de Controle e instale de novo, marcando a caixinha "Add python.exe to PATH".</p>
+
+    <h3>"O termo 'git' não é reconhecido…"</h3>
+    <p>O Git foi instalado mas o PowerShell ainda não enxergou. Feche todas as janelas do PowerShell e abra de novo. Se persistir, reinstale o Git (Passo 3).</p>
+
+    <h3>"Activate.ps1 cannot be loaded because running scripts is disabled"</h3>
+    <p>Liberação de scripts. Rode no PowerShell:</p>
+    <pre><code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code></pre>
+    <p>Digite <code>S</code> quando perguntar e tente ativar a caixinha de novo.</p>
 
     <h3>"Could not find credentials" ou "AccessDeniedException"</h3>
-    <p>As chaves AWS estão erradas ou faltando. Confira o arquivo <code>.env</code> (Passo 7) — pode ter espaço no fim das chaves, ou aspas a mais. Abra com <code>nano .env</code> e revise.</p>
+    <p>As chaves AWS estão erradas ou faltando. Confira o arquivo <code>.env</code> (Passo 8) — pode ter espaço no fim das chaves, ou aspas a mais. Abra com <code>notepad .env</code> e revise.</p>
 
     <h3>"Model not authorized" / "AccessDeniedException: Bedrock"</h3>
-    <p>Você ainda não liberou o modelo Claude. Volte ao Passo 5.</p>
+    <p>Você ainda não liberou o modelo Claude. Volte ao Passo 6.</p>
 
     <h3>O HTML abre mas está vazio</h3>
-    <p>Pode ser que naquele dia não tenha notícia nova nos seus temas. Tente rodar com <code>--dry-run</code> para ver se a busca está retornando algo. Se não, ajuste os <strong>queries</strong> em <code>topics.yaml</code> (Passo 9) para termos mais comuns.</p>
+    <p>Pode ser que naquele dia não tenha notícia nova nos seus temas. Tente rodar com <code>--dry-run</code> para ver se a busca está retornando algo. Se não, ajuste os <strong>queries</strong> em <code>topics.yaml</code> (Passo 10) para termos mais comuns.</p>
+
+    <h3>A tarefa agendada não está rodando</h3>
+    <ol>
+      <li>Abra o <strong>Agendador de Tarefas</strong>.</li>
+      <li>Em <strong>Biblioteca do Agendador de Tarefas</strong>, encontre <code>TheNews</code>.</li>
+      <li>Clique com botão direito → <span class="click-action">Executar</span> para forçar uma execução agora.</li>
+      <li>Veja a coluna <strong>Resultado da Última Execução</strong>: <code>0x0</code> = funcionou. Outros códigos = erro.</li>
+    </ol>
 
     <h3>Quero parar de usar / desligar tudo</h3>
     <ol>
-      <li>Tirar do agendamento: <code>crontab -e</code> e apague a linha do thenews.</li>
-      <li>Apagar a pasta: <code>rm -rf ~/TheNews</code>.</li>
+      <li>Apagar a tarefa: <code>Unregister-ScheduledTask -TaskName "TheNews" -Confirm:$false</code></li>
+      <li>Apagar a pasta: arraste <code>C:\Users\seu-nome\TheNews</code> para a Lixeira.</li>
       <li>Desativar a chave AWS no console IAM (recomendado).</li>
     </ol>
 
     <h3>Como ver quanto estou gastando na AWS?</h3>
-    <p>No console AWS, busque por <code>Billing</code>. Lá tem um painel com seu gasto do mês. Para o TheNews, esperar algo como <strong>R$ 1 a R$ 5 por mês</strong> com 3-5 temas.</p>
+    <p>No console AWS, busque por <code>Billing</code>. Lá tem um painel com seu gasto do mês. Para o TheNews, espere algo como <strong>R$ 1 a R$ 5 por mês</strong> com 3-5 temas.</p>
   </section>
 
   <!-- GLOSSARIO -->
   <section class="glossary" id="glossario">
     <h2 style="margin-top:0">Glossário (palavras estranhas)</h2>
     <dl>
-      <dt>Terminal</dt>
-      <dd>Janela preta (ou colorida) onde você digita comandos em vez de clicar. Parece coisa de filme dos anos 90, mas é a forma mais rápida de instalar e rodar programas.</dd>
+      <dt>PowerShell</dt>
+      <dd>Janela azul (ou preta) onde você digita comandos em vez de clicar. É o "terminal" do Windows. Vem de fábrica em todo Windows 10 e 11.</dd>
 
       <dt>Python</dt>
       <dd>Uma linguagem de programação. Pense nela como o "idioma" em que o TheNews foi escrito — instalar Python é como instalar o tradutor.</dd>
 
       <dt>Comando</dt>
-      <dd>Uma instrução que você digita no Terminal. Ex.: <code>cd ~</code> é o comando "vá para a minha pasta pessoal".</dd>
+      <dd>Uma instrução que você digita no PowerShell. Ex.: <code>cd $HOME</code> é o comando "vá para a minha pasta de usuário".</dd>
 
       <dt>Pasta / diretório</dt>
-      <dd>A mesma coisa que pasta no Finder/Arquivos. No Terminal, geralmente se chama "diretório".</dd>
+      <dd>A mesma coisa que pasta no Explorador de Arquivos. No PowerShell, geralmente se chama "diretório".</dd>
+
+      <dt>PATH</dt>
+      <dd>Uma lista que o Windows usa para encontrar programas. Quando você marca "Add python.exe to PATH", está dizendo "ei Windows, lembra desse Python aqui".</dd>
+
+      <dt>Git</dt>
+      <dd>Um programa que baixa projetos da internet e mantém histórico de mudanças. Aqui usamos só para baixar o TheNews uma vez.</dd>
 
       <dt>AWS</dt>
       <dd>Amazon Web Services. É o serviço de computação em nuvem da Amazon. A inteligência artificial roda lá em vez de no seu PC porque é muito pesada.</dd>
@@ -771,8 +845,8 @@ source .venv/bin/activate</code></pre>
       <dt>Claude</dt>
       <dd>A inteligência artificial da empresa Anthropic. Aqui ela faz o resumo das notícias.</dd>
 
-      <dt>Cron</dt>
-      <dd>Um robôzinho que vem dentro do Mac/Linux. Você fala "rode isso todo dia às 7h" e ele faz, mesmo que você esteja dormindo.</dd>
+      <dt>Agendador de Tarefas</dt>
+      <dd>Programa do próprio Windows que agenda tarefas para rodar em horários específicos. É o que faz o TheNews acordar todo dia às 7h.</dd>
 
       <dt>Ambiente virtual (.venv)</dt>
       <dd>Uma "salinha isolada" para o projeto, para que as bibliotecas que ele usa não atrapalhem outros programas no seu computador. Boa prática.</dd>
@@ -785,7 +859,7 @@ source .venv/bin/activate</code></pre>
 </main>
 
 <footer class="footer">
-  <p>Tutorial do <strong>TheNews</strong> · feito para iniciantes · qualquer dúvida, abra uma issue no <a href="https://github.com/JoaoMoog/TheNews/issues" target="_blank">GitHub do projeto</a>.</p>
+  <p>Tutorial do <strong>TheNews</strong> · feito para iniciantes em Windows · qualquer dúvida, abra uma issue no <a href="https://github.com/JoaoMoog/TheNews/issues" target="_blank">GitHub do projeto</a>.</p>
 </footer>
 
 <script>
