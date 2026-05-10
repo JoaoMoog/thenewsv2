@@ -303,6 +303,26 @@ cd ..</code></pre>
 
   <p>Quando terminar, um toast verde aparece e o digest do dia surge na sidebar lateral. Clique na data para visualizar.</p>
 
+  <p>No topo do digest, clique em <strong>Gerar Resumo IA</strong> para obter um resumo executivo de todas as notícias do dia — headline, pontos-chave e mini-resumo por tópico, gerado pelo mesmo modelo Bedrock:</p>
+
+  <div class="ui-mockup">
+    <div class="bar">✦ Resumo do Dia</div>
+    <div class="main-area" style="padding:14px">
+      <div style="font-size:13px;font-weight:700;color:#e6edf3;margin-bottom:10px">"IA domina semana com novos modelos; mercado reage positivo; legislação em debate"</div>
+      <div style="color:#7d8590;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Pontos-chave</div>
+      <div style="color:#8b949e;font-size:11px;margin-bottom:3px">✦ OpenAI lançou GPT-5 com capacidades de raciocínio estendido</div>
+      <div style="color:#8b949e;font-size:11px;margin-bottom:3px">✦ Bolsa brasileira fechou em alta de 1.2% com otimismo no setor tech</div>
+      <div style="color:#8b949e;font-size:11px;margin-bottom:10px">✦ Senado votará projeto de regulação de IA na próxima semana</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px">
+        <div style="background:#1c2333;border-radius:5px;padding:8px"><span style="color:#58a6ff;font-weight:700;font-size:10px">INTELIGÊNCIA ARTIFICIAL</span><br><span style="color:#8b949e">Semana agitada com lançamentos de novos modelos por OpenAI e Anthropic.</span></div>
+        <div style="background:#1c2333;border-radius:5px;padding:8px"><span style="color:#58a6ff;font-weight:700;font-size:10px">MERCADO</span><br><span style="color:#8b949e">Bovespa reagiu bem ao cenário externo favorável.</span></div>
+        <div style="background:#1c2333;border-radius:5px;padding:8px"><span style="color:#58a6ff;font-weight:700;font-size:10px">POLÍTICA</span><br><span style="color:#8b949e">Pauta legislativa sobre tecnologia avança no Congresso.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p>O resumo é gerado sob demanda e cacheado — ao reabrir o mesmo digest, carrega instantaneamente sem chamar o Bedrock novamente.</p>
+
   <div class="callout callout-warn">
     <b>Pipeline demorou muito ou não apareceu?</b>
     <p>Verifique os logs no terminal onde <code>thenews-dev</code> está rodando. Erros de Bedrock aparecem com prefixo <code>[api] ERROR</code>.</p>
@@ -365,6 +385,8 @@ python -m thenews --verbose</code></pre>
       <tr><td style="padding:6px"><code>DELETE</code></td><td><code>/api/credentials</code></td><td>Remover credenciais do .env</td></tr>
       <tr><td style="padding:6px"><code>POST</code></td><td><code>/api/run</code></td><td>Disparar pipeline</td></tr>
       <tr><td style="padding:6px"><code>GET</code></td><td><code>/api/run/{id}</code></td><td>Status de uma execução</td></tr>
+      <tr><td style="padding:6px"><code>GET</code></td><td><code>/api/digests/{date}/summary</code></td><td>Buscar resumo IA cacheado (404 se não gerado)</td></tr>
+      <tr><td style="padding:6px"><code>POST</code></td><td><code>/api/digests/{date}/summarize</code></td><td>Gerar resumo IA do dia via Bedrock (cacheia resultado)</td></tr>
     </table>
   </details>
 
@@ -382,8 +404,8 @@ thenews-serve</code></pre>
     <summary>Estrutura do projeto</summary>
     <pre><code>config/topics.yaml          ← editado pela UI ou manualmente
 src/thenews/
-  ai/bedrock.py             ← cliente Bedrock + validação STS
-  api/                      ← FastAPI (config, credentials, digests, run)
+  ai/bedrock.py             ← cliente Bedrock + validação STS + resumo digest
+  api/                      ← FastAPI (config, credentials, digests, run, summary)
   render/render.py          ← gera HTML + JSON dos digests
   sources/                  ← Google News fetcher
   storage/files.py          ← persistência JSON
@@ -391,7 +413,7 @@ web/                        ← frontend Vite + React
 data/                       ← runtime (gitignored)
   seen.json                 ← hashes de notícias já vistas
   cache/                    ← respostas Bedrock cacheadas por hash
-  digests/                  ← YYYY-MM-DD.{json,html} + index</code></pre>
+  digests/                  ← YYYY-MM-DD.{json,html}, YYYY-MM-DD-summary.json + index</code></pre>
   </details>
 </div>
 
