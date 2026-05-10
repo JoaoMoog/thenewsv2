@@ -1,5 +1,6 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { Clock3, Globe, Languages, Layers, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Article } from "../types";
 
@@ -40,10 +41,7 @@ function AnimatedScore({ value }: { value: number }) {
           </div>
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content
-            className="tooltip-content"
-            sideOffset={5}
-          >
+          <Tooltip.Content className="tooltip-content" sideOffset={5}>
             Relevância: {value.toFixed(1)} / 10
             <Tooltip.Arrow className="tooltip-arrow" />
           </Tooltip.Content>
@@ -68,16 +66,21 @@ export function ArticleCard({ article }: { article: Article }) {
         <AnimatedScore value={article.relevance} />
       </div>
       <div className="meta">
-        <span>{article.source}</span>
-        {date && <span>{date}</span>}
-        <span>{article.language?.toUpperCase()}</span>
+        <span className="icon-inline"><Globe size={11} /> {article.source}</span>
+        {date && <span className="icon-inline"><Clock3 size={11} /> {date}</span>}
+        <span className="icon-inline"><Languages size={11} /> {article.language?.toUpperCase()}</span>
         {article.cluster_size > 1 && (
-          <span>+{article.cluster_size - 1} similar(es)</span>
+          <span className="icon-inline"><Layers size={11} /> +{article.cluster_size - 1} similar(es)</span>
         )}
       </div>
       {article.ai_summary.length > 0 ? (
-        <ul>
-          {article.ai_summary.map((b, i) => <li key={i}>{b}</li>)}
+        <ul className="summary-bullets">
+          {article.ai_summary.map((b, i) => (
+            <li key={i} className="icon-inline">
+              <Sparkles size={10} style={{ flexShrink: 0, color: "var(--accent)", marginTop: 2 }} />
+              {b}
+            </li>
+          ))}
         </ul>
       ) : (
         <div className="meta">(sem resumo)</div>

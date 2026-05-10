@@ -14,6 +14,7 @@ from .config import router as config_router
 from .credentials import router as credentials_router
 from .digests import router as digests_router
 from .run import router as run_router
+from .summary import router as summary_router
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,7 @@ def create_app(project_root: Path | None = None) -> FastAPI:
     app.include_router(credentials_router, prefix="/api")
     app.include_router(config_router, prefix="/api")
     app.include_router(run_router, prefix="/api")
+    app.include_router(summary_router, prefix="/api")
 
     web_dist = project_root / "web" / "dist"
     if web_dist.exists():

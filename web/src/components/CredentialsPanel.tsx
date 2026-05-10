@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import type { CredentialsStatus } from "../types";
@@ -68,9 +69,14 @@ export function CredentialsPanel({ current, onClose, onSaved, onCleared }: Props
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: "spring", damping: 26, stiffness: 320 }}
           >
-            <Dialog.Title style={{ margin: "0 0 12px", fontSize: 17, fontWeight: 700 }}>
-              Configurar AWS
-            </Dialog.Title>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+              <Dialog.Title style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>
+                Configurar AWS
+              </Dialog.Title>
+              <Dialog.Close asChild>
+                <button className="icon-btn" onClick={onClose} disabled={saving}><X size={15} /></button>
+              </Dialog.Close>
+            </div>
 
             <div className="warn">
               Credenciais ficam em <code>.env</code> local (nunca trafegam). Permissões mínimas:{" "}

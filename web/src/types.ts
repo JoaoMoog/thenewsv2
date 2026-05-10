@@ -91,3 +91,17 @@ export type ToastItem = {
   kind: "success" | "error" | "info";
   message: string;
 };
+
+// Digest summary
+export type TopicSummary = {
+  topic: string;
+  summary: string;
+};
+
+export type DigestSummary = {
+  date: string;
+  headline: string;
+  key_points: string[];
+  topic_summaries: TopicSummary[];
+  generated_at: string;
+};

@@ -4,6 +4,7 @@ import type {
   CredentialsStatus,
   Digest,
   DigestIndex,
+  DigestSummary,
   RunStatus,
 } from "./types";
 
@@ -45,4 +46,7 @@ export const api = {
   fetchConfig: () => request<AppConfig>("/api/config"),
   saveConfig: (payload: AppConfig) =>
     request<AppConfig>("/api/config", { method: "PUT", body: JSON.stringify(payload) }),
+  fetchSummary: (date: string) => request<DigestSummary>(`/api/digests/${date}/summary`),
+  generateSummary: (date: string) =>
+    request<DigestSummary>(`/api/digests/${date}/summarize`, { method: "POST" }),
 };

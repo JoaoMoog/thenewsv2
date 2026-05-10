@@ -17,6 +17,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
+import { Copy, GripVertical, Plus, Settings, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import type { AppConfig, TopicConfig } from "../types";
@@ -90,7 +91,7 @@ function SortableTopicRow({
     <div ref={setNodeRef} style={style} className="topic-row">
       <div className="topic-row-head">
         <span className="drag-handle" {...attributes} {...listeners} title="Arrastar">
-          ⠿
+          <GripVertical size={15} />
         </span>
         <span className="topic-index">{index + 1}</span>
         <input
@@ -100,8 +101,8 @@ function SortableTopicRow({
           onChange={(e) => onChange({ ...topic, name: e.target.value })}
         />
         <div className="topic-row-actions">
-          <button className="icon-btn" onClick={onDuplicate} title="Duplicar">⎘</button>
-          <button className="icon-btn danger" onClick={onRemove} title="Remover">✕</button>
+          <button className="icon-btn" onClick={onDuplicate} title="Duplicar"><Copy size={13} /></button>
+          <button className="icon-btn danger" onClick={onRemove} title="Remover"><Trash2 size={13} /></button>
         </div>
       </div>
 
@@ -109,7 +110,7 @@ function SortableTopicRow({
         {topic.queries.map((q, i) => (
           <span key={i} className="query-chip">
             {q}
-            <button onClick={() => removeQuery(i)}>✕</button>
+            <button onClick={() => removeQuery(i)}><X size={10} /></button>
           </span>
         ))}
         <div className="query-add">
@@ -121,7 +122,7 @@ function SortableTopicRow({
               if (e.key === "Enter") { e.preventDefault(); addQuery(); }
             }}
           />
-          <button onClick={addQuery}>+</button>
+          <button onClick={addQuery}><Plus size={13} /></button>
         </div>
       </div>
 
@@ -157,7 +158,6 @@ function SortableTopicRow({
 }
 
 export function ConfigEditor({ open, onClose, onSaved, onError }: Props) {
-  const [config, setConfig] = useState<AppConfig | null>(null);
   const [topics, setTopics] = useState<DraftTopic[]>([]);
   const [defaults, setDefaults] = useState<AppConfig["defaults"]>({
     lookback_hours: 24,
@@ -175,7 +175,6 @@ export function ConfigEditor({ open, onClose, onSaved, onError }: Props) {
     api
       .fetchConfig()
       .then((cfg) => {
-        setConfig(cfg);
         setDefaults(cfg.defaults);
         setTopics(cfg.topics.map(topoToDraft));
         dirty.current = false;
@@ -270,9 +269,9 @@ export function ConfigEditor({ open, onClose, onSaved, onError }: Props) {
                   transition={{ type: "spring", damping: 28, stiffness: 300 }}
                 >
                   <div className="config-panel-head">
-                    <Dialog.Title className="config-panel-title">⚙ Configurações</Dialog.Title>
+                    <Dialog.Title className="config-panel-title icon-inline"><Settings size={15} /> Configurações</Dialog.Title>
                     <Dialog.Close asChild>
-                      <button className="icon-btn" onClick={handleClose}>✕</button>
+                      <button className="icon-btn" onClick={handleClose}><X size={15} /></button>
                     </Dialog.Close>
                   </div>
 
@@ -321,8 +320,8 @@ export function ConfigEditor({ open, onClose, onSaved, onError }: Props) {
                       <section className="config-section">
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <h3>Tópicos ({topics.length})</h3>
-                          <button onClick={addTopic} className="primary" style={{ fontSize: 12, padding: "4px 10px" }}>
-                            + Novo tópico
+                          <button onClick={addTopic} className="primary icon-inline" style={{ fontSize: 12, padding: "4px 10px" }}>
+                            <Plus size={13} /> Novo tópico
                           </button>
                         </div>
 

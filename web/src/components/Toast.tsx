@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect } from "react";
+import { CheckCircle2, Info, XCircle } from "lucide-react";
+import { type ReactNode, useEffect } from "react";
 import type { ToastItem } from "../types";
 
 type Props = {
@@ -7,10 +8,10 @@ type Props = {
   onDismiss: (id: string) => void;
 };
 
-const ICONS: Record<ToastItem["kind"], string> = {
-  success: "✓",
-  error: "✕",
-  info: "ℹ",
+const ICONS: Record<ToastItem["kind"], ReactNode> = {
+  success: <CheckCircle2 size={15} />,
+  error: <XCircle size={15} />,
+  info: <Info size={15} />,
 };
 
 export function ToastStack({ toasts, onDismiss }: Props) {

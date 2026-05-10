@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { Newspaper, Play, RefreshCw, Settings } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "./api";
 import { ConfigEditor } from "./components/ConfigEditor";
@@ -105,25 +106,26 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>TheNews</h1>
+        <h1 className="icon-inline"><Newspaper size={20} /> TheNews</h1>
         <div className="controls">
           {runActive && (
             <motion.span
-              className="run-indicator"
+              className="run-indicator icon-inline"
               animate={{ opacity: [1, 0.4, 1] }}
               transition={{ duration: 1.2, repeat: Infinity }}
             >
-              ● rodando
+              <RefreshCw size={13} className="spin" /> rodando
             </motion.span>
           )}
           <button
+            className="icon-inline"
             onClick={triggerRun}
             disabled={!creds?.configured || runActive}
             title={!creds?.configured ? "Configure credenciais AWS primeiro" : runActive ? "Pipeline em execução" : "Rodar pipeline agora"}
           >
-            {runActive ? "Rodando..." : "Rodar agora"}
+            {runActive ? <><RefreshCw size={13} className="spin" /> Rodando...</> : <><Play size={13} /> Rodar agora</>}
           </button>
-          <button onClick={() => setShowConfig(true)}>⚙ Configurações</button>
+          <button className="icon-inline" onClick={() => setShowConfig(true)}><Settings size={14} /> Configurações</button>
           <button
             onClick={() => setShowCreds(true)}
             className={creds?.configured ? "" : "primary"}
@@ -171,7 +173,7 @@ export default function App() {
                 <SortToggle value={sort} onChange={setSort} />
               </div>
               <TopicFilter topics={allTopics} selected={selectedTopics} onChange={setSelectedTopics} />
-              <DigestView digest={digest} search={search} sort={sort} selectedTopics={selectedTopics} />
+              <DigestView digest={digest} search={search} sort={sort} selectedTopics={selectedTopics} onToast={addToast} />
             </motion.div>
           )}
         </AnimatePresence>

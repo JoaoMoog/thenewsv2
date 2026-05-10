@@ -30,6 +30,26 @@ logger = logging.getLogger(__name__)
 DEFAULT_MODEL_ID = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
 RETRYABLE_ERRORS = {"ThrottlingException", "ServiceUnavailableException", "ModelTimeoutException"}
 
+DIGEST_SUMMARY_TEMPLATE = """Você recebe um digest de notícias organizado por tópicos.
+
+{topics_text}
+
+Devolva APENAS um JSON válido com este formato exato (sem texto antes ou depois):
+{{
+  "headline": "<frase de até 18 palavras resumindo o dia>",
+  "key_points": ["ponto 1", "ponto 2", "ponto 3", "ponto 4", "ponto 5"],
+  "topic_summaries": [
+    {{"topic": "<nome do tópico>", "summary": "<1-2 frases sobre o que aconteceu neste tópico>"}}
+  ]
+}}
+
+Regras:
+- "headline": frase jornalística de até 18 palavras em português do Brasil, sem aspas.
+- "key_points": entre 5 e 7 pontos, cada um com no máximo 30 palavras, fatos concretos em português.
+- "topic_summaries": um objeto por tópico recebido, mesmos nomes exatos. 1-2 frases objetivas.
+- Responda SOMENTE o JSON, sem markdown, sem explicações.
+"""
+
 PROMPT_TEMPLATE = """Você recebe um artigo de notícia e um tópico de interesse.
 
 Tópico: {topic}
@@ -100,6 +120,29 @@ class BedrockClient:
             self.storage.cache_set(article.hash, parsed)
         return parsed
 
+    def summarize_digest(self, topics: list[dict]) -> dict[str, Any]:
+        """topics = [{"topic": str, "articles": [{"title": str, "ai_summary": list[str], "relevance": float}]}]"""
+        lines: list[str] = []
+        for t in topics:
+            lines.append(f"## Tópico: {t['topic']}")
+            for a in t.get("articles", []):
+                lines.append(f"  - {a['title']}")
+                for bullet in (a.get("ai_summary") or [])[:2]:
+                    lines.append(f"    • {bullet}")
+        topics_text = "\n".join(lines)
+
+        prompt = DIGEST_SUMMARY_TEMPLATE.format(topics_text=topics_text)
+        body = json.dumps(
+            {
+                "anthropic_version": "bedrock-2023-05-31",
+                "max_tokens": 900,
+                "temperature": 0.3,
+                "messages": [{"role": "user", "content": prompt}],
+            }
+        )
+        text = self._invoke_with_retry(body)
+        return _parse_digest_summary(text, topics)
+
     def _invoke_with_retry(self, body: str) -> str:
         for attempt in range(1, self.max_retries + 1):
             try:
@@ -152,6 +195,39 @@ def verify_aws_credentials(region: str) -> dict[str, str]:
         "arn": identity.get("Arn", ""),
         "user_id": identity.get("UserId", ""),
     }
+
+
+def _parse_digest_summary(text: str, topics: list[dict]) -> dict[str, Any]:
+    text = text.strip()
+    match = re.search(r"\{.*\}", text, re.DOTALL)
+    if match:
+        text = match.group(0)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        logger.warning("Resposta não-JSON do Bedrock (digest summary): %r", text[:200])
+        data = {}
+
+    headline = str(data.get("headline") or "Resumo do dia").strip()
+
+    raw_points = data.get("key_points") or []
+    key_points = [str(p).strip().lstrip("-•").strip() for p in raw_points if str(p).strip()][:7]
+
+    raw_ts = data.get("topic_summaries") or []
+    topic_names = [t["topic"] for t in topics]
+    topic_summaries = []
+    for ts in raw_ts:
+        name = str(ts.get("topic", "")).strip()
+        summary = str(ts.get("summary", "")).strip()
+        if name and summary:
+            topic_summaries.append({"topic": name, "summary": summary})
+    # fill missing topics with empty so frontend always has all topics
+    present = {ts["topic"] for ts in topic_summaries}
+    for name in topic_names:
+        if name not in present:
+            topic_summaries.append({"topic": name, "summary": ""})
+
+    return {"headline": headline, "key_points": key_points, "topic_summaries": topic_summaries}
 
 
 def _parse_response(text: str) -> dict[str, Any]:
