@@ -8,11 +8,11 @@ from collections import defaultdict
 from datetime import date as date_cls
 from pathlib import Path
 
-from .ai.bedrock import BedrockClient
+from .ai.bedrock import BedrockClient, CredentialsError
 from .config import Config, load_config
 from .models import Article, Digest, TopicDigest
 from .ranking import cluster_articles, rank_topic
-from .render.render import render_digest, render_index
+from .render.render import render_digest, render_digest_json, render_index, render_index_json
 from .sources.google_news import fetch_topic
 from .storage.files import Storage
 
@@ -102,7 +102,9 @@ def run(
 
     digest = Digest(date=today, topics=topic_digests, total_articles=total)
     digest_path = render_digest(digest, storage.digests_dir)
+    render_digest_json(digest, storage.digests_dir)
     render_index(storage.digests_dir)
+    render_index_json(storage.digests_dir)
     logger.info("Digest gerado: %s", digest_path)
     return digest_path
 
@@ -136,6 +138,10 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
             today=args.date,
         )
+    except CredentialsError as e:
+        logger.error("%s", e)
+        print(f"\nErro de credenciais AWS:\n  {e}\n", file=sys.stderr)
+        return 3
     except Exception as e:
         logger.exception("Erro fatal: %s", e)
         return 1

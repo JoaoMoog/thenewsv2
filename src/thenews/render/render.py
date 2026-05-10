@@ -1,13 +1,15 @@
 from __future__ import annotations
 
+import json
 import logging
 import re
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from ..models import Digest
+from ..models import Article, Digest
 
 logger = logging.getLogger(__name__)
 
@@ -100,5 +102,51 @@ def _existing_dates(output_dir: Path) -> list[str]:
     return [
         f.stem
         for f in output_dir.glob("*.html")
+        if f.stem != "index" and DATE_RE.match(f.stem)
+    ]
+
+
+def _article_to_dict(article: Article) -> dict:
+    data = asdict(article)
+    pub = article.published_at
+    data["published_at"] = pub.isoformat() if pub is not None else None
+    return data
+
+
+def render_digest_json(digest: Digest, output_dir: Path) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "date": digest.date,
+        "total_articles": digest.total_articles,
+        "topics": [
+            {
+                "topic": td.topic,
+                "articles": [_article_to_dict(a) for a in td.articles],
+            }
+            for td in digest.topics
+        ],
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    path = output_dir / f"{digest.date}.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def render_index_json(output_dir: Path) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    dates = sorted(_existing_json_dates(output_dir), reverse=True)
+    payload = {
+        "dates": dates,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    path = output_dir / "index.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def _existing_json_dates(output_dir: Path) -> list[str]:
+    return [
+        f.stem
+        for f in output_dir.glob("*.json")
         if f.stem != "index" and DATE_RE.match(f.stem)
     ]

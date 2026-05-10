@@ -15,3 +15,5 @@ data/
 .mypy_cache/
 .ruff_cache/
 uv.lock
+web/node_modules/
+web/dist/

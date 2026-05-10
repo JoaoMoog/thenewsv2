@@ -10,14 +10,24 @@ from typing import Any
 
 import boto3
 from botocore.config import Config as BotoConfig
-from botocore.exceptions import ClientError
+from botocore.exceptions import (
+    BotoCoreError,
+    ClientError,
+    NoCredentialsError,
+    PartialCredentialsError,
+    ProfileNotFound,
+)
 
 from ..models import Article
 from ..storage.files import Storage
 
+
+class CredentialsError(RuntimeError):
+    """Credenciais AWS ausentes ou inválidas."""
+
 logger = logging.getLogger(__name__)
 
-DEFAULT_MODEL_ID = "anthropic.claude-haiku-4-5-20251001-v1:0"
+DEFAULT_MODEL_ID = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
 RETRYABLE_ERRORS = {"ThrottlingException", "ServiceUnavailableException", "ModelTimeoutException"}
 
 PROMPT_TEMPLATE = """Você recebe um artigo de notícia e um tópico de interesse.
@@ -59,6 +69,7 @@ class BedrockClient:
             connect_timeout=10,
         )
         self.client = boto3.client("bedrock-runtime", region_name=region, config=boto_config)
+        verify_aws_credentials(region)
 
     def summarize_and_score(self, article: Article) -> dict[str, Any]:
         if self.storage:
@@ -108,6 +119,39 @@ class BedrockClient:
                     time.sleep(backoff)
                     continue
                 raise
+
+
+def verify_aws_credentials(region: str) -> dict[str, str]:
+    """Valida credenciais AWS via STS get_caller_identity. Levanta CredentialsError se falhar."""
+    try:
+        sts = boto3.client("sts", region_name=region)
+        identity = sts.get_caller_identity()
+    except (NoCredentialsError, PartialCredentialsError) as e:
+        raise CredentialsError(
+            "Credenciais AWS não encontradas. Configure AWS_PROFILE ou "
+            "AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY em .env, ou use a UI "
+            "para configurar credenciais."
+        ) from e
+    except ProfileNotFound as e:
+        raise CredentialsError(
+            f"AWS profile não encontrado: {e}. "
+            f"Verifique AWS_PROFILE em .env ou ~/.aws/credentials."
+        ) from e
+    except ClientError as e:
+        code = e.response.get("Error", {}).get("Code", "Unknown")
+        msg = e.response.get("Error", {}).get("Message", str(e))
+        raise CredentialsError(
+            f"Credenciais AWS inválidas ({code}): {msg}. "
+            f"Se a chave foi exposta publicamente, ela pode ter sido auto-quarentenada — "
+            f"rotacione no console IAM."
+        ) from e
+    except BotoCoreError as e:
+        raise CredentialsError(f"Erro do botocore validando credenciais: {e}") from e
+    return {
+        "account": identity.get("Account", ""),
+        "arn": identity.get("Arn", ""),
+        "user_id": identity.get("UserId", ""),
+    }
 
 
 def _parse_response(text: str) -> dict[str, Any]:
